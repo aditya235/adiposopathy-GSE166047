@@ -22,7 +22,8 @@ The study re-analyses the public RNA-seq dataset [GSE166047](https://www.ncbi.nl
 | `scripts/curated_gene_sets.R` | The 12 curated adiposopathy gene sets used for over-representation analysis |
 | `scripts/revision_analyses.R` | Writes Supplementary Tables S1–S6: DEG tables, ORA with the tested-gene background and BH-FDR, GO/KEGG/Reactome/Hallmark enrichment, edgeR and limma-voom comparison, outlier check, OBF comparisons and a power estimate |
 | `results/` | Supplementary Tables S1–S6, `log.txt` (every number quoted in the manuscript's revision) and `sessionInfo.txt` |
-| `.github/workflows/run-analysis.yml` | Re-runs `revision_analyses.R` on every change to the code or data and commits the tables to `results/` |
+| `figures/` | Figures 1–6 of the manuscript: 600 dpi LZW-compressed TIFF for submission and 300 dpi PNG, written by the notebook |
+| `.github/workflows/run-analysis.yml` | On every change to the code, notebook or data: runs `revision_analyses.R` and the notebook in the Bioconductor container, then commits the tables to `results/` and the figures to `figures/` |
 
 ### Supplementary tables
 
@@ -50,7 +51,7 @@ remotes::install_version("msigdbr", version = "7.5.1")
 Rscript scripts/revision_analyses.R data/counts.csv results scripts/curated_gene_sets.R
 ```
 
-The primary analysis and figures come from `notebooks/adiposopathy_analysis.ipynb`. Run it with `counts.csv` in its working directory.
+The primary analysis and Figures 1–6 come from `notebooks/adiposopathy_analysis.ipynb`. Run it from the `notebooks/` folder with `counts.csv` copied there; it also needs ggplot2, dplyr, tidyr, pheatmap, RColorBrewer, ggrepel, scales and ragg, and writes the figures to `figures/`.
 
 ## Data source
 
