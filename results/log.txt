@@ -1,0 +1,57 @@
+R: R version 4.6.2 (2026-10-29) | DESeq2 1.54.1 | edgeR 5.0.0 | limma 4.0.0 | msigdbr 7.5.1
+Entrez IDs in matrix: 39376
+Annotation: org.Hs.eg.db 3.24.6 | genes kept: 37662 | removed: 1714
+[OBT2D vs CTRL] after count>=10 prefilter: 32292 | Cook's outliers: 342 | independent filtering: 11829 | tested: 20121 | DEGs: 159 (up 91, down 68) | padj<0.05 any FC: 226
+
+Curated ORA, background = tested genes, FDR<0.05:
+                   pathway direction  k set_size    OR        p      FDR
+1        Meta_Inflammation        UP  4       26  41.7 5.42e-06 1.63e-05
+3  Macrophage_Polarisation        UP  8       24 119.8 8.86e-14 1.06e-12
+5             Fibrosis_ECM        UP 12       33 144.1 1.13e-20 2.72e-19
+7     Hypoxia_Angiogenesis        UP  2       17  30.0 2.63e-03 4.86e-03
+11      Insulin_Resistance        UP  2       19  26.4 3.29e-03 5.64e-03
+12      Insulin_Resistance      DOWN  3       19  57.7 3.44e-05 9.18e-05
+14            Adipogenesis      DOWN  6       24 107.4 1.53e-10 7.32e-10
+16 Dysfunctional_Lipolysis      DOWN  7       25 126.8 1.68e-12 1.01e-11
+18   Oxidative_Stress_Mito      DOWN  2       19  35.6 1.85e-03 3.71e-03
+19  Browning_Thermogenesis        UP  4       12 114.5 1.88e-07 7.54e-07
+20  Browning_Thermogenesis      DOWN  2       12  60.6 7.27e-04 1.74e-03
+21    Adipokine_Signalling        UP  4       14  91.7 3.79e-07 1.30e-06
+23     Adipocyte_Hyp_Death        UP  7       16 185.3 3.39e-13 2.71e-12
+24     Adipocyte_Hyp_Death      DOWN  2       16  43.3 1.31e-03 2.86e-03
+Curated sets: 223 unique genes; 51 are among the 159 DEGs (23%)
+
+Standard enrichment, terms with FDR<0.05 per db/direction:
+-- GO_BP DOWN: 0 terms FDR<0.05
+-- GO_BP UP: 0 terms FDR<0.05
+-- Hallmark DOWN: 0 terms FDR<0.05
+-- Hallmark UP: 4 terms FDR<0.05
+   HALLMARK_KRAS_SIGNALING_UP | 6/175 | FDR=7.18e-03 | CXCL10, CXCR4, IL10RA, LCP1, MMP9, SPP1
+   HALLMARK_TNFA_SIGNALING_VIA_NFKB | 5/169 | FDR=1.96e-02 | CXCL10, GPR183, PDE4B, PLEK, SIK1
+   HALLMARK_INFLAMMATORY_RESPONSE | 5/175 | FDR=1.96e-02 | CXCL10, GPR183, IL10RA, PDE4B, PIK3R5
+   HALLMARK_COAGULATION | 4/110 | FDR=1.96e-02 | LGMN, MMP7, MMP9, PLEK
+-- KEGG DOWN: 8 terms FDR<0.05
+   KEGG_GLYCOLYSIS_GLUCONEOGENESIS | 4/52 | FDR=3.11e-03 | ADH1A, ADH1B, ADH1C, PCK1
+   KEGG_NITROGEN_METABOLISM | 3/19 | FDR=3.11e-03 | CA3, CTH, GLUL
+   KEGG_RETINOL_METABOLISM | 3/32 | FDR=8.48e-03 | ADH1A, ADH1B, ADH1C
+   KEGG_TYROSINE_METABOLISM | 3/33 | FDR=8.48e-03 | ADH1A, ADH1B, ADH1C
+   KEGG_METABOLISM_OF_XENOBIOTICS_BY_CYTOCHROME_P450 | 3/39 | FDR=9.28e-03 | ADH1A, ADH1B, ADH1C
+   KEGG_DRUG_METABOLISM_CYTOCHROME_P450 | 3/41 | FDR=9.28e-03 | ADH1A, ADH1B, ADH1C
+   KEGG_FATTY_ACID_METABOLISM | 3/41 | FDR=9.28e-03 | ADH1A, ADH1B, ADH1C
+   KEGG_ARGININE_AND_PROLINE_METABOLISM | 3/49 | FDR=1.38e-02 | CKB, GLUL, OTC
+-- KEGG UP: 1 terms FDR<0.05
+   KEGG_LEUKOCYTE_TRANSENDOTHELIAL_MIGRATION | 5/99 | FDR=1.57e-02 | CXCR4, ITK, MMP9, PIK3R5, RASSF5
+-- Reactome DOWN: 1 terms FDR<0.05
+   REACTOME_ETHANOL_OXIDATION | 3/11 | FDR=7.08e-03 | ADH1A, ADH1B, ADH1C
+-- Reactome UP: 1 terms FDR<0.05
+   REACTOME_COLLAGEN_FORMATION | 5/83 | FDR=4.41e-02 | ADAMTS2, COL12A1, LOXL1, MMP7, MMP9
+
+Sensitivity (of 159 DESeq2 DEGs): edgeR-LRT 121 (76%) | edgeR-exact 118 (74%) | voom+QW 101 (64%) | edgeR-QL 0 (0%) (QL min FDR 0.055) | >=1 other 136 (86%) | all three 85 (53%)
+Direction agreement with edgeR: 148/148
+Without GSM5060706: 248 DEGs; overlap 112; key genes kept 19/25
+
+OBT2D vs OBF: same direction 148/159 (94%), padj<0.05 12 | OBF vs CTRL same direction 135 (85%) | median share of LFC present in OBF 0.50
+Power, mean count ~10 (median dispersion 0.611): 2-fold 0.02, 4-fold 0.24
+Power, mean count ~50 (median dispersion 0.147): 2-fold 0.27, 4-fold 0.98
+Power, mean count ~200 (median dispersion 0.078): 2-fold 0.70, 4-fold 1.00
+Power, mean count ~1000 (median dispersion 0.073): 2-fold 0.77, 4-fold 1.00
