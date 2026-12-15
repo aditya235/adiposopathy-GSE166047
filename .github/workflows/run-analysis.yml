@@ -1,0 +1,53 @@
+name: Run analysis and commit result tables
+
+on:
+  push:
+    paths:
+      - "scripts/**"
+      - "data/**"
+      - ".github/workflows/run-analysis.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get GEO count matrix (if not in the repository)
+        run: |
+          if [ ! -f data/counts.csv ]; then
+            mkdir -p data
+            curl -fsSL -o counts.tsv.gz "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE166047&format=file&file=GSE166047_raw_counts_GRCh38.p13_NCBI.tsv.gz"
+            gunzip -c counts.tsv.gz | sed 's/\r$//' | tr '\t' ',' > data/counts.csv
+            rm counts.tsv.gz
+          fi
+          # Must be byte-identical (ignoring line endings) to the matrix analysed in the manuscript
+          echo "950339716034849fd438df3b956e1a99  -" > expected.md5
+          sed 's/\r$//' data/counts.csv | md5sum -c expected.md5 || { echo "::error::data/counts.csv differs from the matrix used in the manuscript"; exit 1; }
+          rm expected.md5
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "release"
+          use-public-rspm: true
+
+      - name: Install packages
+        run: |
+          Rscript -e 'install.packages(c("BiocManager", "remotes"))'
+          Rscript -e 'BiocManager::install(c("DESeq2", "edgeR", "limma", "AnnotationDbi", "org.Hs.eg.db"), ask = FALSE, update = FALSE)'
+          Rscript -e 'remotes::install_version("msigdbr", version = "7.5.1", upgrade = "never")'
+
+      - name: Run analysis
+        run: Rscript scripts/revision_analyses.R data/counts.csv results scripts/curated_gene_sets.R
+
+      - name: Commit count matrix and result tables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/counts.csv results
+          git diff --cached --quiet || git commit -m "Add GEO count matrix and result tables from analysis run"
+          git push
