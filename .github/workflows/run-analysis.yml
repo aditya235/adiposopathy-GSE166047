@@ -14,6 +14,7 @@ permissions:
 jobs:
   analysis:
     runs-on: ubuntu-latest
+    container: bioconductor/bioconductor_docker:latest
     steps:
       - uses: actions/checkout@v4
 
@@ -30,22 +31,18 @@ jobs:
           sed 's/\r$//' data/counts.csv | md5sum -c expected.md5 || { echo "::error::data/counts.csv differs from the matrix used in the manuscript"; exit 1; }
           rm expected.md5
 
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: "release"
-          use-public-rspm: true
-
       - name: Install packages
         run: |
-          Rscript -e 'install.packages(c("BiocManager", "remotes"))'
           Rscript -e 'BiocManager::install(c("DESeq2", "edgeR", "limma", "AnnotationDbi", "org.Hs.eg.db"), ask = FALSE, update = FALSE)'
-          Rscript -e 'remotes::install_version("msigdbr", version = "7.5.1", upgrade = "never")'
+          Rscript -e 'if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes"); remotes::install_version("msigdbr", version = "7.5.1", upgrade = "never")'
+          Rscript -e 'for (p in c("DESeq2", "edgeR", "limma", "org.Hs.eg.db", "msigdbr")) if (!requireNamespace(p, quietly = TRUE)) stop("missing package: ", p)'
 
       - name: Run analysis
         run: Rscript scripts/revision_analyses.R data/counts.csv results scripts/curated_gene_sets.R
 
       - name: Commit count matrix and result tables
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/counts.csv results
