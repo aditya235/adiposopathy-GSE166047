@@ -5,11 +5,16 @@ on:
     paths:
       - "scripts/**"
       - "data/**"
+      - "notebooks/**"
       - ".github/workflows/run-analysis.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: analysis
+  cancel-in-progress: true
 
 jobs:
   analysis:
@@ -35,16 +40,25 @@ jobs:
         run: |
           Rscript -e 'BiocManager::install(c("DESeq2", "edgeR", "limma", "AnnotationDbi", "org.Hs.eg.db"), ask = FALSE, update = FALSE)'
           Rscript -e 'if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes"); remotes::install_version("msigdbr", version = "7.5.1", upgrade = "never")'
-          Rscript -e 'for (p in c("DESeq2", "edgeR", "limma", "org.Hs.eg.db", "msigdbr")) if (!requireNamespace(p, quietly = TRUE)) stop("missing package: ", p)'
+          Rscript -e 'BiocManager::install(c("ggplot2", "dplyr", "pheatmap", "RColorBrewer", "ggrepel", "scales", "tidyr", "ragg", "jsonlite"), ask = FALSE, update = FALSE)'
+          Rscript -e 'for (p in c("DESeq2", "edgeR", "limma", "org.Hs.eg.db", "msigdbr", "ggplot2", "pheatmap", "ggrepel", "ragg")) if (!requireNamespace(p, quietly = TRUE)) stop("missing package: ", p)'
 
       - name: Run analysis
         run: Rscript scripts/revision_analyses.R data/counts.csv results scripts/curated_gene_sets.R
 
-      - name: Commit count matrix and result tables
+      - name: Run notebook (Figures 1-6)
+        run: |
+          cp data/counts.csv notebooks/counts.csv
+          cd notebooks
+          Rscript -e 'nb <- jsonlite::fromJSON("adiposopathy_analysis.ipynb", simplifyVector = FALSE); code <- unlist(lapply(nb$cells, function(c) if (c$cell_type == "code") paste(unlist(c$source), collapse = ""))); writeLines(code, "/tmp/run_notebook.R")'
+          Rscript /tmp/run_notebook.R
+          rm counts.csv
+
+      - name: Commit count matrix, result tables and figures
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/counts.csv results
-          git diff --cached --quiet || git commit -m "Add GEO count matrix and result tables from analysis run"
+          git add -f data/counts.csv results figures
+          git diff --cached --quiet || git commit -m "Update count matrix, result tables and figures from analysis run"
           git push
