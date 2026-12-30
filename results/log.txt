@@ -1,4 +1,4 @@
-R: R version 4.6.2 (2026-10-29) | DESeq2 1.54.1 | edgeR 5.0.0 | limma 4.0.0 | msigdbr 7.5.1
+R: R version 4.6.2 (2026-10-29) | DESeq2 1.54.2 | edgeR 5.0.1 | limma 4.0.1 | msigdbr 7.5.1
 Entrez IDs in matrix: 39376
 Annotation: org.Hs.eg.db 3.24.6 | genes kept: 37662 | removed: 1714
 [OBT2D vs CTRL] after count>=10 prefilter: 32292 | Cook's outliers: 342 | independent filtering: 11829 | tested: 20121 | DEGs: 159 (up 91, down 68) | padj<0.05 any FC: 226
