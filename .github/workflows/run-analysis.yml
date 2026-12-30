@@ -19,7 +19,7 @@ concurrency:
 jobs:
   analysis:
     runs-on: ubuntu-latest
-    container: bioconductor/bioconductor_docker:latest
+    container: bioconductor/bioconductor_docker:RELEASE_3_24  # pinned: Bioconductor 3.24, R 4.6
     steps:
       - uses: actions/checkout@v4
 
